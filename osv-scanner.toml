@@ -5,30 +5,35 @@
 # host modules, so scripts have no network access and this code is never reached;
 # the lockfile belongs to the `fjs` package, so the fix is an `fjs` update.
 # Each entry expires so it is looked at again.
+#
+# Reviewed again 2026-12-08 against fjs 3.3.2 (still the latest release, published
+# 2026-09-30): all 24 earlier entries still match a finding in its Cargo.lock, none
+# has a fix that fjs picked up, and the reasons still hold, so they run to
+# 2027-03-31. Next review: when fjs publishes a release, or by 2027-03-01.
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0346"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "rustls/webpki in fjs' unused fetch stack; no network host module is exposed to scripts; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0347"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "rustls/webpki in fjs' unused fetch stack; no network host module is exposed to scripts; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0348"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "rustls/webpki in fjs' unused fetch stack; no network host module is exposed to scripts; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0349"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "rustls/webpki in fjs' unused fetch stack; no network host module is exposed to scripts; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0381"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "rustls/webpki in fjs' unused fetch stack; no network host module is exposed to scripts; wait for an fjs release"
 
 # Added 2026-11-14: new advisories in the same fjs 3.3.2 lockfile (fjs 3.3.2 is the
@@ -37,87 +42,87 @@ reason = "rustls/webpki in fjs' unused fetch stack; no network host module is ex
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0385"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "timing variability in constant-time code of crypto-bigint/ctutils, reached only through fjs' crypto module (p256/p384 in llrt_crypto); VerbNest enables no fjs builtins, so scripts have no crypto module; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0387"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "timing variability in constant-time code of crypto-bigint/ctutils, reached only through fjs' crypto module (p256/p384 in llrt_crypto); VerbNest enables no fjs builtins, so scripts have no crypto module; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0386"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "tokio AsyncFd I/O-safety (a caller must hand it an invalid descriptor); VerbNest and scripts never construct an AsyncFd and fjs' fetch/net modules are not enabled; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0391"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0395"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0396"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0397"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0398"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0399"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0400"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0401"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0402"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0403"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0404"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0405"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0406"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0410"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compression modules (llrt_compression via fetch and zlib); VerbNest enables no fjs builtins, so scripts cannot decompress anything; wait for an fjs release"
 
 # Added 2026-11-26: two new advisories in the same fjs 3.3.2 lockfile (still the
@@ -125,10 +130,17 @@ reason = "zstd/zstd-safe/zstd-sys bindings, reached only through fjs' compressio
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0543"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "chrono is unmaintained (no vulnerability, no fixed version); it is a dependency of the fjs engine's own modules, not code VerbNest calls; wait for an fjs release that moves to jiff or time"
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0592"
-ignoreUntil = 2026-12-31
+ignoreUntil = 2027-03-31
 reason = "stack overflow in url 2.5.8 Url::origin() on deeply nested blob: URLs; reached only through fjs' fetch/URL modules, which VerbNest does not enable (JsBuiltinOptions() has no builtins), so scripts cannot build such a URL; fixed in url 2.5.9, wait for an fjs release that updates its lockfile"
+
+# Added 2026-12-08 (advisory published 2026-11-29).
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0620"
+ignoreUntil = 2027-03-31
+reason = "curve25519-dalek 5.0.0 gives wrong results for scalar multiplication on an attacker-chosen point only in its AVX-512 backend, which is off unless built with a special cfg or target feature (neither fjs nor VerbNest sets one); reached only through fjs' crypto module (llrt_crypto via x25519-dalek, where x-only multiplication is unaffected); VerbNest enables no fjs builtins, so scripts have no crypto module; fixed in 5.1.0, wait for an fjs release that updates its lockfile"
