@@ -24,6 +24,9 @@ set -euo pipefail
 : "${NOTARY_PROFILE:?set NOTARY_PROFILE}"
 
 cd "$(git rev-parse --show-toplevel)"
+
+# A release is not built on a failing security scan (see require_security_scan.sh).
+scripts/require_security_scan.sh || exit 1
 out="${1:-$HOME/Downloads}"
 
 if [ "${SKIP_BUILD:-}" != "1" ]; then

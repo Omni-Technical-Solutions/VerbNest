@@ -30,6 +30,9 @@
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
+
+# A release is not built on a failing security scan (see require_security_scan.sh).
+scripts/require_security_scan.sh || exit 1
 out="${1:-$HOME/Downloads}"
 
 if [ -z "${ISCC:-}" ]; then
