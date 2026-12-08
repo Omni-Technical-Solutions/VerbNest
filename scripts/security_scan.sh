@@ -8,7 +8,10 @@
 #      script engine (osv-scanner with osv-scanner.toml, like audit.yml);
 #   3. that no reviewed exception in osv-scanner.toml has expired or expires
 #      within 30 days (an exception that lapses mid-release turns CI red);
-#   4. that the latest `ci.yml` run on main is green.
+#   4. that the latest `ci.yml` run on main is green;
+#   5. that the latest `audit.yml` (weekly dependency audit) run on main is
+#      green: a new advisory can appear between two releases, and the failure
+#      is otherwise only visible on the Actions page.
 #
 # A missing tool is a failure, not a skip: a scan that did not run proves
 # nothing. Exit 0 only when every check passes.
@@ -68,6 +71,18 @@ if command -v gh >/dev/null 2>&1; then
   esac
 else
   bad "gh is not installed, cannot read the CI result"
+fi
+
+step "5. dependency audit on main"
+if command -v gh >/dev/null 2>&1; then
+  run=$(gh run list -R Omni-Technical-Solutions/VerbNest --workflow audit.yml --branch main --limit 1 --json conclusion,status,createdAt -q '.[0]|"\(.status) \(.conclusion) \(.createdAt)"' 2>/dev/null || true)
+  echo "  latest: ${run:-unknown}"
+  case "$run" in
+    "completed success"*) ;;
+    *) bad "the latest audit.yml run on main is not green (read it with: gh run view --log-failed; check 2 above is the same scan, run locally)" ;;
+  esac
+else
+  bad "gh is not installed, cannot read the audit result"
 fi
 
 echo
